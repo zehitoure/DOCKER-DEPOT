@@ -1,0 +1,11 @@
+# Utiliser Debian comme image de base
+FROM debian:latest
+
+# Mise à jour et installation basique (optionnel)
+RUN apt-get update && apt-get install -y vim curl && rm -rf /var/lib/apt/lists/*
+
+# Création du fichier /root/env avec la ligne KEY=12345
+RUN echo "KEY=12345" > /root/env
+
+# Commande par défaut pour vérifier le contenu du fichier
+CMD ["cat", "/root/env"]
